@@ -24,7 +24,7 @@ A living notebook of my machine learning journey. Each topic gets its own folder
 | ✅ | Simple Linear Regression | [`Simple Linear Regression/`](Simple%20Linear%20Regression) |
 | ✅ | Multiple Linear Regression | [`Multiple Linear Regression/`](Multiple%20Linear%20Regression) |
 | ✅ | Polynomial Regression | [`Polynomial Regression/`](Polynomial%20Regression) |
-| 🚧 | Regularization (Ridge / Lasso / ElasticNet) | *up next* |
+| 🚧 | Regularization (Ridge / Lasso / ElasticNet) | [`Rigid and Lasso Regression/`](Rigid%20and%20Lasso%20Regression) |
 | ⏳ | Logistic Regression | — |
 | ⏳ | Decision Trees & Random Forests | — |
 | ⏳ | k-Nearest Neighbors | — |
@@ -50,6 +50,10 @@ Machine Learning/
 │   └── economic_index.csv                 # Dataset: 24 rows, interest & unemployment rate
 ├── Polynomial Regression/
 │   └── Polynomial_Regression.ipynb        # Synthetic quadratic data, degrees 1-6, Pipeline
+├── Rigid and Lasso Regression/            # Ridge & Lasso (work in progress)
+│   ├── Data Cleaning.ipynb                # Cleans the Algerian forest fires data
+│   ├── Algerian_forest_fires_dataset_UPDATE.csv   # Raw dataset (two regions)
+│   └── Algerian_forest_fires_cleaned_dataset.csv  # Cleaned output, 243 rows
 └── README.md
 ```
 
@@ -130,6 +134,22 @@ Fitting **curved data** with a linear model by adding polynomial features.
 | Degree 3 | 0.93 |
 
 **Key idea:** the model is still linear in its coefficients. Only the inputs are transformed (`x → x, x², x³ …`). Higher degrees give more flexibility but risk overfitting, which is what **regularization** (up next) tackles.
+
+## 🌲 Ridge & Lasso Regression *(in progress)*
+
+Regularized regression on the **Algerian Forest Fires** dataset (Bejaia and Sidi Bel-abbes regions, June–September 2012). So far the folder holds the **data cleaning** step; the Ridge and Lasso models come next.
+
+**What the notebook covers so far** ([Data Cleaning.ipynb](Rigid%20and%20Lasso%20Regression/Data%20Cleaning.ipynb))
+- Reading the raw CSV, which stacks two regional datasets in one file, and finding the rows with nulls
+- Adding a `Region` column (0 = Bejaia, 1 = Sidi Bel-abbes) from the row position of the second region's header
+- Dropping the null and repeated-header rows (246 → 243 rows)
+- Stripping stray whitespace from column names such as `" RH"` and `"Classes  "`
+- Converting the text columns to `int` and `float`
+- Saving the result as `Algerian_forest_fires_cleaned_dataset.csv`
+
+**Next:** EDA, then Ridge, Lasso and ElasticNet with cross-validated alpha, compared against plain linear regression.
+
+**Key idea:** regularization adds a penalty on coefficient size to the loss. **Ridge** (L2) shrinks coefficients towards zero, while **Lasso** (L1) can shrink some to exactly zero, which acts as feature selection.
 
 ## 🛠️ Tech Stack
 
